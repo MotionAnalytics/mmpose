@@ -174,7 +174,7 @@ def parse_args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", default="", help="Container path for input video")
     ap.add_argument("--outdir", default="", help="Container path for outputs")
-    ap.add_argument("--model", default="vitpose", help="Pose model to use")
+    ap.add_argument("--model", default="human3d", help="Pose model to use")
     ap.add_argument("--model_2d", default="vitpose", help="Pose model to use as base for 3D models")
     ap.add_argument("--bboxes", default=None, help="Path to JSON file containing custom bounding boxes")
 

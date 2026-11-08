@@ -1,0 +1,4 @@
+docker run -it --rm --gpus all --shm-size=16g --cpus=4.0 -v /mnt/c/Users/owner/Desktop/MotionAnalytics/mmpose:/mmpose -v /mnt/d/:/data mmpose-cuda11.8 bash
+
+conda init bash \
+source /opt/conda/etc/profile.d/conda.sh
