@@ -2,7 +2,7 @@ pipeline {
   agent { label 'prod' }
   options { timestamps(); disableConcurrentBuilds(); skipDefaultCheckout(true) }
   parameters {
-    choice(name: 'TASK', choices: ['lint', 'docker-build', 'pr-tests', 'merge-tests', 'deploy'], description: 'GitHub Actions workflow to run')
+    choice(name: 'TASK', choices: ['lint', 'docker-build', 'pr-tests', 'merge-tests'], description: 'GitHub Actions workflow to run')
   }
   stages {
     stage('Checkout') { steps { checkout scm } }
@@ -38,15 +38,6 @@ pipeline {
           coverage xml
           coverage report -m
         '''
-      }
-    }
-    stage('Publish to PyPI') {
-      when { expression { params.TASK == 'deploy' && env.TAG_NAME } }
-      steps {
-        sh 'python3.7 -m pip install wheel twine && python3.7 setup.py sdist bdist_wheel'
-        withCredentials([string(credentialsId: 'pypi_password', variable: 'PYPI_TOKEN')]) {
-          sh 'python3.7 -m twine upload dist/* -u __token__ -p "$PYPI_TOKEN"'
-        }
       }
     }
   }
